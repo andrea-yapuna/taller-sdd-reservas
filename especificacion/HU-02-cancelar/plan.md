@@ -2,10 +2,10 @@
 
 ## Decisiones
 
-- Método nuevo en `ServicioReservas`: `public void cancelarReserva(String numeroReserva, String estudiante, LocalDateTime ahora)`
+- Método nuevo en `ServicioReservas`: `public void cancelar(int idReserva, String estudiante, LocalDateTime ahora)`
 - Cómo se obtiene la hora actual (ver principio 6 de la constitución): se recibe `LocalDateTime ahora` como parámetro para que las pruebas sean deterministas.
-- Qué excepción se lanza en cada criterio de rechazo (CA-07, CA-08, CA-09): `IllegalStateException` para conflictos con el estado (CA-07 y CA-08) e `IllegalArgumentException` para datos inválidos o inexistentes (CA-09).
-- Se reutiliza la constante `MAX_RESERVAS_POR_ESTUDIANTE` de HU-01 para actualizar el límite al cancelar.
+- Excepciones por rechazo: `IllegalStateException` para CA-07 (cancelación tardía) y CA-08 (reserva de otra persona); `IllegalArgumentException` para CA-09 (reserva inexistente).
+- Al cancelar con éxito (CA-06), se libera el laboratorio en ese horario y la reserva deja de contar para el límite del estudiante.
 
 ## Pruebas
 
