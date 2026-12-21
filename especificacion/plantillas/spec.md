@@ -4,14 +4,11 @@
 
 ## Criterios de aceptación
 
-- **CA-06 · Cancelación a tiempo.** Dado que un estudiante tiene una reserva futura, cuando solicita cancelarla, entonces el sistema cancela la reserva.
-  [NECESITA ACLARACIÓN: ¿con cuánta anticipación mínima se puede cancelar una reserva?]
-  [NECESITA ACLARACIÓN: después de cancelar, ¿qué pasa con el laboratorio y con el límite de reservas del estudiante?]
-- **CA-07 · Cancelación tardía.** Dado que un estudiante tiene una reserva futura, cuando intenta cancelarla fuera del plazo permitido, entonces el sistema rechaza la cancelación con un mensaje.
-- **CA-08 · Reserva de otra persona.** Dado que un estudiante intenta cancelar una reserva que no le pertenece, cuando solicita la cancelación, entonces el sistema rechaza la acción.
-  [NECESITA ACLARACIÓN: ¿puede un estudiante cancelar la reserva de otro? ¿Qué mensaje se muestra?]
-- **CA-09 · Reserva inexistente.** Dado que un estudiante intenta cancelar una reserva que no existe, cuando solicita la cancelación, entonces el sistema rechaza la acción con un mensaje.
+- **CA-06 · Cancelación a tiempo.** Dado que el estudiante tiene una reserva futura, cuando solicita cancelarla con al menos 1 hora de anticipación al inicio de la reserva, entonces el sistema cancela la reserva, el laboratorio queda libre en ese horario y la reserva deja de contar para el límite del estudiante. Exactamente 1 hora antes sí se puede cancelar.
+- **CA-07 · Cancelación tardía.** Dado que el estudiante tiene una reserva futura, cuando intenta cancelarla con menos de 1 hora de anticipación al inicio de la reserva, entonces el sistema rechaza la cancelación con el mensaje «Solo se puede cancelar con al menos 1 hora de anticipación».
+- **CA-08 · Reserva de otra persona.** Dado que un estudiante intenta cancelar una reserva que pertenece a otro estudiante, cuando solicita la cancelación, entonces el sistema rechaza la acción con el mensaje «Solo quien hizo la reserva puede cancelarla».
+- **CA-09 · Reserva inexistente.** Dado que el estudiante intenta cancelar una reserva que no existe, cuando solicita la cancelación, entonces el sistema rechaza la acción con el mensaje «La reserva no existe».
 
 ## Fuera de alcance
 
-- [COMPLETAR: algo que esta historia NO incluye]
+- Reprogramar la fecha u hora de una reserva existente.
