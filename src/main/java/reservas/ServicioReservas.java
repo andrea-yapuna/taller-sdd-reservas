@@ -83,4 +83,27 @@ public class ServicioReservas {
     }
 
     // HU-02 · Cancelar una reserva: el método se agrega aquí, siguiendo especificacion/HU-02-cancelar.
+        public void cancelarReserva(String numeroReserva, String estudiante, LocalDateTime ahora) {
+        Reserva reserva = null;
+        for (Reserva r : reservas) {
+            if (r.getNumero().equals(numeroReserva)) {
+                reserva = r;
+                break;
+            }
+        }
+
+        if (reserva == null) {
+            throw new IllegalArgumentException("La reserva no existe");
+        }
+
+        if (!reserva.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("No puedes cancelar una reserva de otro estudiante");
+        }
+
+        if (ahora.plusHours(24).isAfter(reserva.getInicio())) {
+            throw new IllegalStateException("No se puede cancelar con menos de 24 horas de anticipación");
+        }
+
+        reservas.remove(reserva);
+    }
 }
